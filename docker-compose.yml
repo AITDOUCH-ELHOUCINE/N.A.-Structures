@@ -1,0 +1,16 @@
+name: na-structures
+
+services:
+  web:
+    build: .
+    image: na-structures-web:latest
+    container_name: na-structures-web
+    restart: unless-stopped
+    ports:
+      # Set NA_BIND=127.0.0.1 once a domain and reverse proxy sit in front of it.
+      - "${NA_BIND:-0.0.0.0}:${NA_PORT:-8098}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/index.html"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

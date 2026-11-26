@@ -1,0 +1,62 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  VPS_HOST: ${{ secrets.VPS_HOST }}
+  VPS_USER: ${{ secrets.VPS_USER }}
+  APP_DIR: /opt/na-structures
+  APP_PORT: "8098"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local links and files
+        run: python3 deploy/check.py
+      - name: Build the image and smoke test it
+        run: |
+          docker build -t na-structures-web:ci .
+          docker run -d --name smoke -p 127.0.0.1:8098:80 na-structures-web:ci
+          curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null http://127.0.0.1:8098/index.html
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up SSH
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          for v in VPS_HOST VPS_USER VPS_SSH_KEY; do
+            test -n "${!v}" || { echo "::error::The $v secret is not set"; exit 1; }
+          done
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s %s\n' "$VPS_HOST" "$(cat deploy/host_key.pub)" > ~/.ssh/known_hosts
+          printf 'Host vps\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/deploy\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n' "$VPS_HOST" "$VPS_USER" > ~/.ssh/config
+      - name: Make sure the port is free or already ours
+        run: |
+          ssh vps "if ss -Hltn 'sport = :$APP_PORT' | grep -q . && ! docker ps --format '{{.Names}} {{.Ports}}' | grep -q '^na-structures-web .*:$APP_PORT->'; then echo 'Port $APP_PORT is used by another service'; exit 1; fi"
+      - name: Upload
+        run: |
+          tar czf - --exclude=.git --exclude=.github . \
+            | ssh vps "set -e; rm -rf '$APP_DIR/next'; mkdir -p '$APP_DIR/next'; tar xzf - -C '$APP_DIR/next'; rm -rf '$APP_DIR/app'; mv '$APP_DIR/next' '$APP_DIR/app'"
+      - name: Build and restart only this project
+        run: ssh vps "cd '$APP_DIR/app' && NA_PORT=$APP_PORT docker compose up -d --build --wait"
+      - name: Verify on the server
+        run: ssh vps "curl --fail --silent --show-error -o /dev/null http://127.0.0.1:$APP_PORT/index.html"
