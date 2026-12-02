@@ -323,3 +323,9 @@ html:not(.kt-js) .kt-facts li::before{transform:scaleX(1)}
 /* button under a card row: its margin escaped the block and showed a dark strip */
 .kt-after-cards{display:flow-root}.kt-after-cards .kt-actions{margin-top:0}
 .kt-cards:has(+ .kt-after-cards){padding-bottom:56px}
+
+.kt-places ul.three{grid-template-columns:repeat(3,1fr)}
+.kt-places li.plain{background:linear-gradient(150deg,#1f3a10,#37620f 70%,#94c953);border-color:transparent}
+.kt-places li.plain::before{display:none}
+.kt-places .kt-actions{margin-top:40px}
+@media (max-width:1000px){.kt-places ul.three{grid-template-columns:1fr}}
