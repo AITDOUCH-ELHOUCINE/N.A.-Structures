@@ -1,0 +1,32 @@
+/* Header: single clean bar (the old multi-version dropdowns were removed) */
+.cine .wow-head header .na-head-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:nowrap}
+.na-logo{display:block;flex:none}
+.cine .na-nav{display:flex;align-items:center;gap:0;margin-left:auto;margin-right:28px;column-gap:28px!important}
+.cine .na-nav>a{padding:10px 0;position:relative}
+.cine .na-nav>a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:#94c953;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.cine .na-nav>a:hover::after,.cine .na-nav>a:focus-visible::after{transform:scaleX(1)}
+.na-head .btn-g{white-space:nowrap;flex:none}
+@media (max-width:760px){.cine .na-nav{display:none}.na-head-in{justify-content:space-between}}
+
+/* Hero: keep the copy legible where it crosses the 3D model */
+.hero-copy h1{text-shadow:0 0 28px rgba(244,245,241,.95),0 0 10px rgba(244,245,241,.9)}
+.hero-copy h1 em{color:rgba(15,17,14,.5)}
+.hero-copy .lead{color:rgba(15,17,14,.78);background:rgba(244,245,241,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:18px 20px;border-radius:16px;border:1px solid rgba(15,17,14,.08)}
+.hero-copy .eyebrow{color:rgba(15,17,14,.7)}
+@media (max-width:760px){.hero-copy .lead{padding:14px 16px}}
+
+/* Scroll-reveal text: dim state stays readable */
+.idea-line .cw{opacity:.28}
+.met-steps li{opacity:.5}
+
+/* Set pieces: their own transparent canvas over the world canvas */
+.cine-world #piece-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.cine-world #world-canvas{transition:opacity .6s ease}
+.cine.has-world .idea-pin{background:linear-gradient(180deg,rgba(244,245,241,.55),rgba(244,245,241,0) 32%,rgba(244,245,241,0) 58%,rgba(244,245,241,.82) 78%)}
+.idea-line{text-shadow:0 0 22px rgba(244,245,241,.9)}
+.cine.has-world .met-pin{background:linear-gradient(180deg,rgba(244,245,241,.82) 0,rgba(244,245,241,.82) 56%,rgba(244,245,241,0) 74%)}
+
+/* Header aligned with the page edge instead of a centred 1280 column */
+.cine .wow-head header>.wrap.na-head-in{max-width:none;margin:0;padding-left:var(--edge);padding-right:var(--edge)}
+
+.cine .hero-hots{display:none!important}

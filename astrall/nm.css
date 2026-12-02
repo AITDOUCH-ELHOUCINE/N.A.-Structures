@@ -1,0 +1,25 @@
+/* site menu inside the Astrall homepages' own headers */
+.nm-items{display:flex;align-items:center;gap:16px;white-space:nowrap;font-size:inherit}
+.nm-items a{color:inherit;text-decoration:none;white-space:nowrap}
+.nm-items>a:hover,.nm-has>a:hover{opacity:.6}
+.nm-has{display:inline-flex;align-items:center}.nm-has summary{padding:0 0 0 4px}
+.nm-dd{position:relative;display:inline-block}.nm-dd>summary{cursor:pointer;list-style:none;white-space:nowrap}.nm-dd>summary::-webkit-details-marker{display:none}
+.nm-dd>div{position:absolute;top:calc(100% + 14px);left:0;z-index:5;min-width:220px;background:#0f110e;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:8px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.45);font:500 15px/20px 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:0;text-transform:none}
+.nm-dd.nm-r>div{left:auto;right:0}
+.nm-dd>div a{display:block;padding:10px 14px;border-radius:10px;color:#fff!important;opacity:1!important;font-size:15px}
+.nm-dd>div a:hover,.nm-dd>div a:focus-visible{background:rgba(148,201,83,.16);color:#94c953!important}
+.nm-dd>div a[aria-current]{color:#94c953!important}
+.nm-burger{display:none;margin-left:auto;margin-right:14px;position:relative;color:inherit;font:inherit}
+.nm-burger>summary{cursor:pointer;list-style:none;padding:9px 18px;border:1px solid currentColor;border-radius:99px;font-size:14px;line-height:20px}.nm-burger>summary::-webkit-details-marker{display:none}
+.nm-panel{position:fixed;top:68px;left:12px;right:12px;max-height:calc(100vh - 84px);overflow:auto;background:#0f110e;border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px;font:500 16px/22px 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:0;text-transform:none;z-index:300}
+.nm-panel a{display:block;padding:11px 14px;color:#fff!important;text-decoration:none;white-space:normal;opacity:1!important}.nm-panel a:hover{color:#94c953!important}
+.nm-panel p{margin:0;padding:11px 14px;color:#94c953;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.nm-panel a[aria-current]{color:#94c953!important}
+.nm-sub{display:flex;flex-direction:column;padding-left:14px}.nm-sub a{padding:8px 14px;font-size:15px;opacity:.85!important}
+.nm-ov{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px}.nm-ov a{font:500 14px/20px 'Plus Jakarta Sans',Arial,sans-serif!important;letter-spacing:0!important;transform:none!important;opacity:.85!important;display:inline-block!important}
+@media (max-width:1180px){.nm-items{display:none}.nm-burger{display:block}}
+@media (min-width:1181px) and (max-width:1359px){.nm-items{gap:12px;font-size:13px}}
+/* B uses its own full-screen Menu button on phones; C is small mono type */
+@media (max-width:760px){.nm-b .nm-burger{display:none}}
+.nm-c .nm-items{font-size:11px;gap:14px}
+@media (max-width:520px){.na-head .btn-g{padding:9px 14px!important;font-size:13px!important}.nm-burger{margin-right:8px}.nm-burger>summary{padding:8px 14px}}

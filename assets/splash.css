@@ -1,0 +1,20 @@
+/* Splash screen, from Splash.astro. The variables come from the original site theme. */
+:root{--paper:#eef0ec;--ink-60:rgba(15,17,14,.6);--line:rgba(15,17,14,.12);--mono:ui-monospace,Consolas,monospace}
+  .splash { display: none; }
+  .has-splash .splash { display: grid; place-items: center; position: fixed; inset: 0; z-index: 300; background: var(--paper); overflow: hidden; }
+  .has-splash, .has-splash body { overflow: hidden; }
+  .splash-grid { position: absolute; inset: 0; --r: 0%;
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(#0f110e0d 1px, transparent 1px) 0 0 / 12px 12px,
+      linear-gradient(90deg, #0f110e0d 1px, transparent 1px) 0 0 / 12px 12px;
+    opacity: .55;
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 var(--r), transparent calc(var(--r) + 14%));
+    mask-image: radial-gradient(circle at 50% 50%, #000 var(--r), transparent calc(var(--r) + 14%)); }
+  .splash-logo { position: relative; width: min(52vw, 440px); height: auto; overflow: visible; }
+  .splash-logo path { stroke: var(--ink); stroke-width: .5; fill: var(--ink); fill-rule: evenodd; fill-opacity: 0; stroke-linejoin: round; }
+  .splash-logo path.is-green { stroke: #7fb33d; fill: #94c953; }
+  .splash-note { position: absolute; left: 0; right: 0; bottom: 8svh; text-align: center; font: 500 .72rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-60); }
+/* nothing shows before the drawing starts */
+.splash-logo path{stroke-dasharray:1;stroke-dashoffset:1}

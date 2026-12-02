@@ -1,0 +1,63 @@
+/* Our Process, in the style of the home page */
+.pr .anat.pr-steps{height:820vh}
+.pr-hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:grid;place-items:center;text-align:center;background:#0f110e}
+.pr-hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:var(--zoom,1.04);translate:0 var(--lift,0)}
+.pr-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,6,.62),rgba(6,9,6,.35) 45%,rgba(6,9,6,.82))}
+.pr-hero-in{position:relative;z-index:1;width:min(1180px,92vw);padding-top:70px;display:flex;flex-direction:column;align-items:center}
+.pr-hero h1{font-size:clamp(42px,min(6.4vw,11vh),108px);line-height:1;letter-spacing:-.035em}
+.pr-hero h1 em{color:#c9ee9f}
+.pr-hero p{max-width:660px;margin:28px 0!important;font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:#e4e8de}
+.pr-down{position:absolute;z-index:1;left:50%;bottom:22px;width:26px;height:44px;translate:-50% 0;border:1.5px solid rgba(255,255,255,.6);border-radius:20px}
+.pr-down i{position:absolute;left:50%;top:9px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#94c953;animation:pr-wheel 1.6s ease-in-out infinite}
+@keyframes pr-wheel{70%{translate:0 16px;opacity:0}71%{translate:0 0;opacity:0}}
+.pr .anat-pin{padding-top:100px}
+.pr .anat-top{height:0}
+.pr .anat-copy{width:min(460px,38vw)}
+.pr .anat-h{font-size:clamp(28px,min(3vw,5.4vh),46px);margin-bottom:14px}
+.pr .anat-chapter{font-size:13px}
+.pr .anat-text{white-space:pre-line;font-size:clamp(13.5px,2.1vh,16px);line-height:1.6;opacity:.86}
+.pr .anat-detail{max-width:100%;font-size:12.5px;padding:10px 12px;border:0;border-radius:10px;background:rgba(148,201,83,.22);opacity:1}
+.pr .anat-detail:empty{display:none}
+.pr-progress{position:absolute;z-index:3;left:0;right:0;bottom:0;height:4px;background:rgba(16,19,14,.12)}
+.pr-progress i{display:block;height:100%;background:#37620f;transform-origin:left;transform:scaleX(var(--done,0))}
+.pr-split{display:grid;grid-template-columns:1.1fr 1fr;min-height:90vh;background:#0f110e;color:#fff}
+.pr-split figure{position:relative;margin:0;overflow:hidden;min-height:420px}
+.pr-split img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.pr-say{display:flex;flex-direction:column;justify-content:center;padding:90px max(24px,5vw)}
+.pr-say h2,.pr-early h2,.pr-faq h2{font-size:clamp(40px,5.6vw,92px);line-height:1;letter-spacing:-.035em}
+.pr-say p{max-width:520px;margin-top:30px!important;font-size:18px;line-height:1.7;color:#d9d9d9}
+.pr-strip{overflow:hidden;background:#0f110e;padding:14px 0}
+.pr-strip>div{display:flex;gap:14px;width:max-content;animation:pr-run 48s linear infinite}
+.pr-strip:hover>div{animation-play-state:paused}
+.pr-strip img{height:clamp(200px,34vh,320px);width:auto;max-width:none;border-radius:18px;background:#fff}
+@keyframes pr-run{to{transform:translateX(calc(-50% - 7px))}}
+.pr-early{position:relative;overflow:hidden;background:#94c953;color:#0f110e;padding:60px max(24px,5vw) 130px}
+.pr-ghost{white-space:nowrap;font-size:clamp(90px,15vw,240px);line-height:1.1;opacity:.12;margin-bottom:20px;translate:var(--drift,0) 0}
+.pr-early-in{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;max-width:1300px;margin:0 auto}
+.pr .pr-early h2 em{color:#0f110e}
+.pr-early p{font-size:19px;line-height:1.7;margin-bottom:30px!important}
+.pr-early .btn{background:#0f110e;color:#fff;min-height:60px;padding:18px 36px;border-radius:999px;transition:transform .35s}
+.pr-early .btn:hover{transform:scale(1.06)}
+.pr-faq{background:#eee9db;color:#10130e;padding:120px max(24px,5vw)}
+.pr-faq>div{max-width:1040px;margin:0 auto}
+.pr .pr-faq h2 em{color:#37620f}
+.pr-faq h2{margin-bottom:46px!important}
+.pr-q{border-top:1px solid rgba(16,19,14,.22)}
+.pr-q:last-child{border-bottom:1px solid rgba(16,19,14,.22)}
+.pr-q summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:28px 0;font-size:clamp(22px,2.4vw,34px);transition:color .3s,padding .35s}
+.pr-q summary:hover{color:#37620f;padding-left:14px}
+.pr-q i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;font-style:normal;font-size:24px;transition:rotate .4s,background .3s,color .3s}
+.pr-q[open] i{rotate:45deg;background:#37620f;border-color:#37620f;color:#fff}
+.pr-q p{max-width:760px;padding:0 0 30px;font-size:17px;line-height:1.7}
+.pr-q[open]>div{animation:pr-open .5s ease}
+@keyframes pr-open{from{opacity:0;translate:0 -12px}}
+/* entrances, only when the script runs */
+.pr-js [data-in]{opacity:0;translate:0 40px;transition:opacity .8s ease,translate 1s cubic-bezier(.2,.7,.2,1)}
+.pr-js [data-in].in{opacity:1;translate:0 0}
+.pr-js .w>span{display:inline-block;translate:0 115%;transition:translate 1s cubic-bezier(.2,.8,.2,1)}
+.pr-js .in .w>span{translate:0 0}
+.pr-js [data-wipe]{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+.pr-js [data-wipe].in{clip-path:inset(0 0 0 0)}
+@media (max-width:900px){.pr .anat.pr-steps{height:760vh}.pr-split,.pr-early-in{grid-template-columns:1fr}.pr-split figure{min-height:320px}.pr .anat-copy{width:100%;max-height:58vh;overflow-y:auto}.pr .anat-text{display:block;font-size:13px}.pr .anat-h{font-size:22px}.pr .anat-actions{flex-wrap:wrap}.pr .anat-explore,.pr .anat-btn{padding:11px 10px;font-size:12px}.pr .anat-pin{padding-top:82px}}
+@media (prefers-reduced-motion:reduce){.pr-strip>div{animation:none}.pr-strip{overflow-x:auto}.pr-down i{animation:none}.pr .anat.pr-steps{height:auto}}
+/* room above the buttons, also on short screens */.pr .anat-actions{margin-top:30px}.pr .anat-detail:not(:empty){margin:16px 0 0}@media (min-width:901px) and (max-height:640px){.pr .anat-pin{padding-top:88px}.pr .anat-h{font-size:26px;margin-bottom:8px}.pr .anat-chapter{margin-bottom:8px}.pr .anat-text{font-size:12.5px;line-height:1.5;margin-bottom:0}.pr .anat-actions{margin-top:18px}.pr .anat-btn,.pr .anat-explore{padding:10px 16px}.pr .anat-detail:not(:empty){margin-top:8px;padding:7px 10px;font-size:11.5px}}@media (max-width:900px){.pr .anat-actions{margin-top:16px}}

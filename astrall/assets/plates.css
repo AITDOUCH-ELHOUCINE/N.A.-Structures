@@ -1,0 +1,164 @@
+/* Full-bleed graph + 3D stages — sit in the viewport like anatomy, not as floating cards */
+.plate{
+  --plate-ink:#0f110e;--plate-mute:rgba(15,17,14,.55);--plate-line:rgba(15,17,14,.12);
+  --plate-sig:#94c953;--plate-paper:#fff;
+  position:relative;display:block;color:#0f110e;background:#eef0ea;
+  border-radius:var(--r,16px);overflow:hidden;text-decoration:none;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.plate-chrome{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  padding:48px 18px 16px;pointer-events:none;
+  background:linear-gradient(0deg,rgba(244,245,241,.96),rgba(244,245,241,.55) 55%,rgba(244,245,241,0));
+  font:500 10px/1.4 'Geist Mono',ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(15,17,14,.5)}
+.plate-chrome b{display:block;color:#0f110e;font:600 15px/1.2 Geist,'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:-.015em;text-transform:none;margin-bottom:5px}
+.plate-chrome .go{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;
+  background:rgba(15,17,14,.05);border:1px solid rgba(15,17,14,.14);color:#0f110e;letter-spacing:.08em;backdrop-filter:blur(10px)}
+.plate:hover .plate-chrome .go,.plate:focus-visible .plate-chrome .go{background:var(--plate-sig);border-color:var(--plate-sig);color:#0f110e}
+
+/* ---------- hero HUD over the shared world ---------- */
+.cine.has-world .hero-pin{background:transparent}
+.cine .hero-plot{
+  position:absolute;inset:0;z-index:1;display:block;padding:0;margin:0;
+  pointer-events:none;opacity:calc(1 - var(--hp) * .85);transform:none}
+.cine .hero-hots{z-index:5}
+.hero-graph{
+  position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;
+  color:rgba(15,17,14,.28);opacity:calc(.42 - var(--hp) * .28);mix-blend-mode:multiply;
+  padding:12% 8% 18% 38%;box-sizing:border-box}
+.hero-graph text{fill:currentColor;font:500 9px/1 'Geist Mono',ui-monospace,Consolas,monospace;letter-spacing:.14em}
+.ready .hero-graph .hg-dims path{
+  stroke-dasharray:480;stroke-dashoffset:480;animation:hg-draw 1.6s cubic-bezier(.2,.7,.2,1) .35s forwards}
+@keyframes hg-draw{to{stroke-dashoffset:0}}
+.cine.has-world .hero-hots a{
+  animation:hot-in .7s cubic-bezier(.2,.7,.2,1) both}
+.cine.has-world .hero-hots .h-roof{animation-delay:.15s}
+.cine.has-world .hero-hots .h-wall{animation-delay:.28s}
+.cine.has-world .hero-hots .h-floor{animation-delay:.4s}
+.cine.has-world .hero-hots .h-steel{animation-delay:.52s}
+.cine.has-world .hero-hots .h-all{animation-delay:.64s}
+@keyframes hot-in{from{opacity:0;filter:blur(4px)}to{filter:none}}
+@media (prefers-reduced-motion:reduce){
+ .ready .hero-graph .hg-dims path{animation:none;stroke-dashoffset:0}
+ .cine.has-world .hero-hots a{animation:none}
+}
+
+/* anatomy-style callout hotspots over the live model */
+.hero-pin > .hero-hots,
+.hero-hots{position:absolute;inset:0;z-index:5;pointer-events:none}
+.cine.has-world .hero-hots{position:fixed;inset:0;z-index:6}
+.hero-hots a{
+  position:absolute;left:0;top:0;pointer-events:auto;
+  display:inline-flex;align-items:center;gap:0;
+  padding:6px 11px;margin:0;border-radius:999px;
+  background:rgba(255,255,255,.9);border:1px solid rgba(15,17,14,.1);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 8px 22px rgba(15,17,14,.08);
+  font:500 10px/1 'Geist Mono',ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(15,17,14,.78);
+  opacity:.92;transition:background .25s,color .25s,border-color .25s,opacity .35s,transform .35s;
+  will-change:transform;translate:-8px -120%}
+.hero-hots a::before{
+  content:"";position:absolute;left:14px;bottom:-16px;width:6px;height:6px;border-radius:50%;
+  background:var(--plate-sig,#94c953);box-shadow:0 0 0 4px rgba(148,201,83,.16)}
+.hero-hots a::after{
+  content:"";position:absolute;left:16.5px;bottom:-11px;width:1px;height:11px;
+  background:rgba(148,201,83,.7);transform-origin:bottom}
+.hero-hots a.is-3d{left:0!important;top:0!important}
+.hero-hots a i{display:none}
+.hero-hots a:hover,.hero-hots a:focus-visible{background:#0f110e;color:#fff;border-color:#0f110e}
+.hero-hots a:hover::before,.hero-hots a:focus-visible::before{background:#fff;box-shadow:0 0 0 5px rgba(15,17,14,.18)}
+/* fallback positions before / without 3D projection */
+.hero-hots .h-roof{left:62%;top:22%}
+.hero-hots .h-steel{left:74%;top:44%}
+.hero-hots .h-floor{left:48%;top:56%}
+.hero-hots .h-wall{left:28%;top:48%}
+.hero-hots .h-all{left:84%;top:70%}
+
+/* ---------- systems: HUD over the shared world ---------- */
+.cine.has-world .sys-stage{
+  position:absolute;inset:0;border-radius:0;overflow:visible;
+  background:transparent;box-shadow:none;pointer-events:none}
+.cine.has-world .sys-frames{background:transparent!important;box-shadow:none!important}
+
+/* technical inset lives ON the stage, as HUD — not a sticker beside it */
+.sys-graphs{
+  position:absolute;right:clamp(16px,2.2vw,28px);bottom:clamp(72px,12vh,110px);
+  width:min(32%,240px);aspect-ratio:420/280;z-index:3;pointer-events:none}
+.sys-graph{
+  position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s ease;
+  color:rgba(15,17,14,.55);background:rgba(255,255,255,.78);border:1px solid rgba(15,17,14,.12);
+  border-radius:10px;backdrop-filter:blur(10px);padding:8px;box-sizing:border-box;
+  box-shadow:0 16px 40px rgba(15,17,14,.08)}
+.sys-graph.on{opacity:1}
+.sys-graph .sg-frame,.sys-graph .sg-grid{fill:none;stroke:currentColor;stroke-width:1;opacity:.35}
+.sys-graph .sg-obj{fill:none;stroke:#0f110e;stroke-width:1.6}
+.sys-graph .sg-hi{fill:none;stroke:#94c953;stroke-width:2.2}
+.sys-graph .sg-node{fill:#94c953;stroke:#0f110e;stroke-width:1}
+.sys-graph text{fill:#0f110e;font:500 8px/1 'Geist Mono',ui-monospace,Consolas,monospace;letter-spacing:.1em}
+
+.cine .sys-frames{
+  background:transparent;box-shadow:none;overflow:hidden;border-radius:0}
+.cine .sys-frames .sys-plate{
+  position:absolute;left:0;right:0;bottom:0;top:auto;height:auto;margin:0;opacity:0;color:#0f110e;
+  background:transparent;box-shadow:none;border-radius:0;transform:none;
+  transition:opacity 1.1s ease;pointer-events:none;z-index:4}
+.cine .sys-frames .sys-plate.on{opacity:1;pointer-events:auto}
+.cine .sys-frames .sys-plate.graph-link .plate-chrome{
+  pointer-events:none;padding:56px clamp(18px,2vw,28px) 18px;
+  background:linear-gradient(0deg,rgba(238,240,236,.97),rgba(238,240,236,.55) 55%,transparent)}
+
+/* ---------- method: graph fills the monitor screen ---------- */
+.met-monitor.plate.graph{
+  color:#0f110e;
+  background:
+    radial-gradient(70% 55% at 50% 40%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),
+    linear-gradient(rgba(15,17,14,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(15,17,14,.04) 1px,transparent 1px),
+    #eef0ea;
+  background-size:auto,36px 36px,36px 36px,auto;
+  box-shadow:none;border:1px solid rgba(15,17,14,.1)}
+.met-monitor.plate.graph .met-graph{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  padding:clamp(28px,4vh,40px) clamp(18px,2.4vw,28px) clamp(64px,10vh,84px);
+  box-sizing:border-box;color:rgba(15,17,14,.4)}
+.met-monitor.plate.graph .mg-grid path{stroke-width:1;opacity:.4}
+.met-monitor.plate.graph .mg-links path{opacity:.28;transition:opacity .45s,stroke .45s}
+.met-monitor.plate.graph .mg-links path.on{opacity:1;stroke:#94c953}
+.met-monitor.plate.graph .mg-node rect{fill:rgba(255,255,255,.94);stroke:rgba(15,17,14,.14);stroke-width:1.2;transition:fill .35s,stroke .35s,filter .35s}
+.met-monitor.plate.graph .mg-node text{fill:rgba(15,17,14,.55);font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:fill .35s}
+.met-monitor.plate.graph .mg-node text:first-of-type{font-size:13px;font-weight:600;letter-spacing:.14em;fill:#0f110e}
+.met-monitor.plate.graph .mg-node.on rect{fill:#94c953;stroke:#6f9e2f;filter:drop-shadow(0 8px 18px rgba(148,201,83,.28))}
+.met-monitor.plate.graph .mg-node.on text{fill:#0f110e}
+.met-monitor.plate.graph .mg-caption{fill:rgba(15,17,14,.4);font:500 9px/1 'Geist Mono',ui-monospace,Consolas,monospace;letter-spacing:.14em}
+.met-monitor.plate.graph .met-cam,.met-monitor.plate.graph .met-tc{
+  pointer-events:none;color:rgba(15,17,14,.55);background:rgba(255,255,255,.86);border:1px solid rgba(15,17,14,.1)}
+.met-monitor.plate.graph .plate-chrome{
+  background:linear-gradient(0deg,rgba(238,240,236,.96),rgba(238,240,236,.45) 60%,transparent)}
+.met-monitor.plate.graph:hover,.met-monitor.plate.graph:focus-visible{
+  transform:none;box-shadow:none;border-color:rgba(148,201,83,.45)}
+
+/* build plate — keep absolute fill; real project photo is intentional for Act VI */
+.cine a.film-frame.plate{position:absolute;inset:0;display:block;height:auto}
+.film-frame.plate.real > img,
+.film-frame > img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  transform:scale(calc(1.12 - .12 * var(--fp,1)));filter:saturate(.95) contrast(1.02)}
+.film-frame.plate.real .plate-chrome,
+.film-frame .plate-chrome{opacity:calc(.35 + var(--fp,0) * .65);
+  background:linear-gradient(0deg,rgba(8,10,7,.88),rgba(8,10,7,.35) 55%,rgba(8,10,7,0));color:rgba(255,255,255,.62)}
+.film-frame .plate-chrome b{color:#fff}
+.film-frame .plate-chrome .go{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
+
+/* work cards remain photographic case studies */
+.cine .work-card{border-radius:var(--r);overflow:hidden;background:#dfe2dc;
+  box-shadow:0 0 0 1px rgba(15,17,14,.1),0 24px 60px rgba(15,17,14,.08);transition:transform .4s,box-shadow .4s}
+.cine .work-card:hover,.cine .work-card:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(148,201,83,.4),0 32px 70px rgba(15,17,14,.12)}
+.cine .work-card figure{box-shadow:none;border-radius:0;margin:0;background:#dfe2dc}
+.cine .work-card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .5s}
+.cine .work-card:hover img,.cine .work-card:focus-visible img{transform:scale(1.05);filter:saturate(1.05)}
+.cine .work-cap{padding:0 2px}
+
+@media (max-width:900px){
+  .hero-hots{display:none}
+  .hero-graph{padding:8% 6% 40% 6%;opacity:.28}
+  .sys-graphs{width:min(46%,170px);right:12px;bottom:56px}
+  .cine .sys-frames .sys-plate{transform:none}
+}
