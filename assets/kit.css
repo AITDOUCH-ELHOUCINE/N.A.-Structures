@@ -329,3 +329,5 @@ html:not(.kt-js) .kt-facts li::before{transform:scaleX(1)}
 .kt-places li.plain::before{display:none}
 .kt-places .kt-actions{margin-top:40px}
 @media (max-width:1000px){.kt-places ul.three{grid-template-columns:1fr}}
+/* the Lake Michigan film keeps its own light: shade only where the words are */
+.kt-film:has(video[src*="lake-michigan-film"])::after{background:linear-gradient(0deg,rgba(8,12,9,.82),rgba(8,12,9,0) 52%,rgba(8,12,9,.2))}

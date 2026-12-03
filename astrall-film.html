@@ -15,7 +15,7 @@ body{margin:0;background:#f4f5f1}a{color:inherit;text-decoration:none}
 <style>
 .na-dd{position:relative}.na-dd>summary{cursor:pointer;list-style:none;white-space:nowrap}
 .na-dd>div{position:absolute;top:calc(100% + 14px);left:0;z-index:100;min-width:300px;background:#f7f8f3;border:1px solid rgba(16,19,14,.16);border-radius:16px;padding:8px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(16,19,14,.16)}
-.na-dd:not([open])>div{display:none}
+.na-dd:not([open])>div{display:none}@media (min-width:1000px){.na-has-sub{position:relative}.na-has-sub .na-dd{position:static}.na-dd>summary{position:absolute;width:0;height:0;overflow:hidden;padding:0!important;opacity:0}.na-has-sub:not(.na-cta):hover .na-dd>div,.na-has-sub:not(.na-cta):focus-within .na-dd>div{display:flex!important}.na-has-sub .na-dd>div{left:-14px!important;right:auto!important;top:100%!important;margin-top:14px}.na-has-sub .na-dd>div::before{content:'';position:absolute;left:0;right:0;top:-16px;height:16px}}
 .na-dd>div a{display:block;padding:10px 14px;border:0;border-radius:10px;color:#10130e;font:500 15px/20px 'Plus Jakarta Sans',Arial,sans-serif;text-transform:none;letter-spacing:0;white-space:nowrap}
 .na-dd>div a:hover,.na-dd>div a:focus-visible{background:rgba(148,201,83,.22);color:#37620f}
 .na-dd>div a[aria-current]{color:#37620f}
@@ -28,7 +28,7 @@ header nav.bd{font-size:15px}
 header{z-index:60!important}
 .na-soc:hover,.na-soc:focus-visible{background:#94c953;border-color:#94c953!important;color:#0f110e!important}
 </style>
-<link rel="stylesheet" href="astrall/assets/wow.css"><link rel="stylesheet" href="astrall/assets/anatomy.css"><link rel="stylesheet" href="astrall/assets/cinema.css"><link rel="stylesheet" href="astrall/assets/plates.css"><link rel="stylesheet" href="astrall/assets/home-polish.css">
+<link rel="stylesheet" href="astrall/assets/wow.css?v=4"><link rel="stylesheet" href="astrall/assets/anatomy.css"><link rel="stylesheet" href="astrall/assets/cinema.css"><link rel="stylesheet" href="astrall/assets/plates.css"><link rel="stylesheet" href="astrall/assets/home-polish.css">
 <script>(function(){var q=location.search;if(matchMedia('(prefers-reduced-motion: reduce)').matches||q.indexOf('motion=reduce')>-1||q.indexOf('splash=0')>-1)return;document.documentElement.classList.add('has-splash');})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="astrall/nm.css?v=2">
 </head><body>
@@ -251,7 +251,7 @@ header{z-index:60!important}
 <script type="module" src="astrall/assets/setpieces.js"></script>
 <script>
 document.addEventListener('click',e=>document.querySelectorAll('.na-dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.na-dd[open]').forEach(d=>d.open=false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.na-dd[open]').forEach(d=>d.open=false)});document.querySelectorAll('.na-has-sub:not(.na-cta)').forEach(s=>{const d=s.querySelector('details');if(!d)return;s.addEventListener('mouseenter',()=>{if(innerWidth>=1000)d.open=true});s.addEventListener('mouseleave',()=>{if(innerWidth>=1000)d.open=false})});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
 </script>
 <script src="astrall/nm.js?v=2"></script>
